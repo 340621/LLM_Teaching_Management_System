@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itjay.mapper.CourseMaterialMapper">
+
+    <!-- 插入课程资料 -->
+    <insert id="insert" parameterType="com.itjay.pojo.CourseMaterial">
+        INSERT INTO course_materials (course_id, name, type, file_path, upload_time, uploader_id)
+        VALUES (#{courseId}, #{name}, #{type}, #{filePath}, #{uploadTime}, #{uploaderId})
+    </insert>
+
+    <!-- 根据课程ID获取课程资料列表 -->
+    <select id="getByCourseId" parameterType="String" resultType="com.itjay.pojo.CourseMaterial">
+        SELECT * FROM course_materials WHERE course_id = #{courseId} ORDER BY upload_time DESC
+    </select>
+
+    <!-- 根据ID获取课程资料 -->
+    <select id="getById" parameterType="Integer" resultType="com.itjay.pojo.CourseMaterial">
+        SELECT * FROM course_materials WHERE id = #{id}
+    </select>
+
+    <!-- 删除课程资料 -->
+    <delete id="delete" parameterType="Integer">
+        DELETE FROM course_materials WHERE id = #{id}
+    </delete>
+
+    <!-- 根据课程ID删除所有课程资料 -->
+    <delete id="deleteByCourseId" parameterType="String">
+        DELETE FROM course_materials WHERE course_id = #{courseId}
+    </delete>
+
+</mapper>
